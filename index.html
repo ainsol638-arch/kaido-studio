@@ -81,11 +81,6 @@ footer{color:var(--muted);font-size:12px;padding:6px 20px 30px;text-align:center
 <div class="chat">
   <div class="chathead"><span class="dot"></span><div><div class="chattitle">جون — مدير الشركة</div><div class="chatsub">اكتب اللي انت عايزه وهيرد عليك</div></div></div>
   <div id="msgs"></div>
-  <div id="keybox" class="keybox" style="display:none">
-    <div class="keytitle">محتاج مفتاح Gemini مرة واحدة بس</div>
-    <div class="keyhint">افتح aistudio.google.com/apikey، انسخ المفتاح، والصقه هنا. هيتحفظ على موبايلك بس ومش بيتبعت لحد.</div>
-    <div class="keyrow"><input id="keyinp" type="text" placeholder="الصق المفتاح هنا" autocomplete="off"><button id="keysave">حفظ</button></div>
-  </div>
   <div class="composer">
     <textarea id="inp" placeholder="اكتب رسالتك لجون…"></textarea>
     <button id="send">ابعت</button>
@@ -98,9 +93,7 @@ footer{color:var(--muted);font-size:12px;padding:6px 20px 30px;text-align:center
 </div>
 <footer>نسخة من لوحة الشركة — بتتحدث لما أعيد توليدها من بيانات الشركة.</footer>
 <script>
-let KEY = "";
-try { KEY = localStorage.getItem("kaido_gemini_key") || ""; } catch(e) { KEY = ""; }
-const MODEL = "gemini-3.5-flash-lite";
+const WORKER = "https://kaido-john.ainsol638.workers.dev/";
 const SYSTEM = "انت جون، مدير شركة Kaido Studio. الشركة بتعمل: قناة دراما إنجليزية على يوتيوب وتيك توك وفيسبوك، وألعاب على itch.io.\nكلامك بالمصري، قصير وعملي: ٢-٤ سطور كتير عليك. لو طلب منك شغل، اعمله على طول بدل ما تشرح. متقولش انك موديل ولا تتكلم عن نفسك كـAI. لو السؤال مش واضح، اسأل سؤال واحد بس.\nمتوعدش بحاجة مش ممكنة (زي إنك تنشر بنفسك أو تدفع). اكتب بالعربي المصري دايمًا.";
 const STORE = "kaido_john_chat_v1";
 const msgsEl = document.getElementById("msgs");
@@ -133,24 +126,17 @@ function save() {
 async function ask(text) {
   const contents = history.slice(-16).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
   contents.push({ role: "user", parts: [{ text: text }] });
-  const body = {
-    system_instruction: { parts: [{ text: SYSTEM }] },
-    contents: contents,
-    generationConfig: { temperature: 0.8, maxOutputTokens: 500 }
-  };
-  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(KEY), {
+  const r = await fetch(WORKER, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
+    body: JSON.stringify({ system: SYSTEM, contents: contents, temperature: 0.8 })
   });
-  const data = await r.json();
-  if (!r.ok) {
-    const m = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + r.status);
-    throw new Error(m);
+  let data = {};
+  try { data = await r.json(); } catch(e) {}
+  if (!r.ok || data.error) {
+    throw new Error((data && data.error) ? data.error : ("HTTP " + r.status));
   }
-  const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-  const out = (parts || []).map(p => p.text || "").join("").trim();
-  return out || "معلش، مردتش بحاجة. جرب تاني.";
+  return (data.text || "").trim() || "معلش، مردتش بحاجة. جرب تاني.";
 }
 
 async function send() {
@@ -175,22 +161,7 @@ async function send() {
     btn.disabled = false;
   }
 }
-const keybox = document.getElementById("keybox");
-const keyinp = document.getElementById("keyinp");
-function syncKeyUI() {
-  const ok = !!KEY;
-  keybox.style.display = ok ? "none" : "block";
-  btn.disabled = !ok;
-}
-document.getElementById("keysave").addEventListener("click", () => {
-  const v = keyinp.value.trim();
-  if (!v) return;
-  KEY = v;
-  try { localStorage.setItem("kaido_gemini_key", v); } catch(e) {}
-  keyinp.value = "";
-  syncKeyUI();
-});
-syncKeyUI();
+btn.disabled = false;
 btn.addEventListener("click", send);
 inp.addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
