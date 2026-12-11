@@ -1,0 +1,199 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaido Studio — الشركة</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#14110f;--muted:#6b6560;--ok:#0f7b3f;--off:#a3560f;--line:#e6e2db;--accent:#1f6feb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{padding:22px 20px 6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 36px}
+h1{margin:0;font-size:26px}
+.sub{color:var(--muted);font-size:14px;margin-top:5px}
+.updated{color:var(--muted);font-size:13px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:inline-block}
+h2{font-size:15px;color:var(--muted);font-weight:600;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card.ok{border-right:5px solid var(--ok)}
+.card.off{border-right:5px solid var(--off)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.name{font-weight:700;font-size:18px}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#e3f4ea;color:var(--ok)}
+.badge.off{background:#fbeade;color:var(--off)}
+.role{font-size:14px;margin-top:8px}
+.meta{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tid{font-size:12px;color:var(--muted)}
+.ttitle{flex:1;font-size:15px}
+.tst{font-size:12px;color:var(--ok);font-weight:600}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:6px}
+.chathead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.chattitle{font-weight:700}
+.chatsub{color:var(--muted);font-size:12px}
+#msgs{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow-y:auto;padding:4px 2px;margin-bottom:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+.me{align-self:flex-start;background:#e8f0fe;border-bottom-right-radius:4px}
+.john{align-self:flex-end;background:#f1efe9;border-bottom-left-radius:4px}
+.who{font-size:11px;color:var(--muted);margin-bottom:3px}
+.composer{display:flex;gap:8px;align-items:flex-end}
+#inp{flex:1;resize:none;min-height:48px;max-height:120px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff}
+#send{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;min-height:48px}
+#send:disabled{opacity:.55}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+footer{color:var(--muted);font-size:12px;padding:6px 20px 30px;text-align:center;max-width:1120px;margin:0 auto}
+@media (max-width:520px){h1{font-size:22px}.grid{grid-template-columns:1fr}.msg{max-width:92%}}
+.keybox{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:12px;margin-bottom:10px}
+.keytitle{font-weight:700;font-size:14px}
+.keyhint{font-size:12px;color:var(--muted);margin:4px 0 8px;line-height:1.6}
+.keyrow{display:flex;gap:8px}
+#keyinp{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px}
+#keysave{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600}
+</style></head><body>
+<header><div class="wrap"><h1>Kaido Studio</h1>
+<div class="sub">خمسة موظفين — الحالة الحقيقية لكل واحد</div>
+<div class="updated">آخر تحديث: 2026-12-11 22:30 (توقيت القاهرة)</div></div></header>
+<div class="wrap">
+<h2>الفريق</h2>
+<div class="grid"><div class="card ok">
+      <div class="top"><span class="name">Gemini</span><span class="badge ok">شغال</span></div>
+      <div class="role">محلل الأرقام والسكريبت</div>
+      <div class="meta">Gemini CLI · موديل gemini-3.5-flash-lite · شغال فعلاً</div>
+    </div><div class="card ok">
+      <div class="top"><span class="name">Instinct</span><span class="badge ok">شغال</span></div>
+      <div class="role">مدير المنصة</div>
+      <div class="meta">شغال من قنوات Instinct نفسها — مش جوّه Paperclip</div>
+    </div><div class="card off">
+      <div class="top"><span class="name">Claude</span><span class="badge off">موقوف</span></div>
+      <div class="role">موظف كلود</div>
+      <div class="meta">موقوف: Claude Code محتاج خطة مدفوعة</div>
+    </div><div class="card off">
+      <div class="top"><span class="name">ChatGPT</span><span class="badge off">موقوف</span></div>
+      <div class="role">موظف شات جي بي تي</div>
+      <div class="meta">موقوف: مفيش أداة مجانية بحساب ChatGPT</div>
+    </div><div class="card off">
+      <div class="top"><span class="name">Muse</span><span class="badge off">موقوف</span></div>
+      <div class="role">موظف ميوز</div>
+      <div class="meta">موقوف: ميوز ملهاش API ولا CLI</div>
+    </div></div>
+
+<h2>كلّم جون</h2>
+<div class="chat">
+  <div class="chathead"><span class="dot"></span><div><div class="chattitle">جون — مدير الشركة</div><div class="chatsub">اكتب اللي انت عايزه وهيرد عليك</div></div></div>
+  <div id="msgs"></div>
+  <div id="keybox" class="keybox" style="display:none">
+    <div class="keytitle">محتاج مفتاح Gemini مرة واحدة بس</div>
+    <div class="keyhint">افتح aistudio.google.com/apikey، انسخ المفتاح، والصقه هنا. هيتحفظ على موبايلك بس ومش بيتبعت لحد.</div>
+    <div class="keyrow"><input id="keyinp" type="text" placeholder="الصق المفتاح هنا" autocomplete="off"><button id="keysave">حفظ</button></div>
+  </div>
+  <div class="composer">
+    <textarea id="inp" placeholder="اكتب رسالتك لجون…"></textarea>
+    <button id="send">ابعت</button>
+  </div>
+  <div class="hint">المحادثة محفوظة على موبايلك، وهتفضل لما ترجع.</div>
+</div>
+
+<h2>آخر المهام</h2>
+<div class="task"><span class="tid">KAI-1</span><span class="ttitle">اكتب ٣ عناوين لحلقة يوتيوب عن تنظيم الوقت</span><span class="tst">خلص</span></div><div class="task"><span class="tid">KAI-2</span><span class="ttitle">اكتب ٣ عناوين قصيرة لحلقة يوتيوب عن تنظيم الوقت</span><span class="tst">خلص</span></div>
+</div>
+<footer>نسخة من لوحة الشركة — بتتحدث لما أعيد توليدها من بيانات الشركة.</footer>
+<script>
+let KEY = "";
+try { KEY = localStorage.getItem("kaido_gemini_key") || ""; } catch(e) { KEY = ""; }
+const MODEL = "gemini-3.5-flash-lite";
+const SYSTEM = "انت جون، مدير شركة Kaido Studio. الشركة بتعمل: قناة دراما إنجليزية على يوتيوب وتيك توك وفيسبوك، وألعاب على itch.io.\nكلامك بالمصري، قصير وعملي: ٢-٤ سطور كتير عليك. لو طلب منك شغل، اعمله على طول بدل ما تشرح. متقولش انك موديل ولا تتكلم عن نفسك كـAI. لو السؤال مش واضح، اسأل سؤال واحد بس.\nمتوعدش بحاجة مش ممكنة (زي إنك تنشر بنفسك أو تدفع). اكتب بالعربي المصري دايمًا.";
+const STORE = "kaido_john_chat_v1";
+const msgsEl = document.getElementById("msgs");
+const inp = document.getElementById("inp");
+const btn = document.getElementById("send");
+let history = [];
+try { history = JSON.parse(localStorage.getItem(STORE) || "[]"); } catch(e) { history = []; }
+if (!Array.isArray(history)) history = [];
+
+function bubble(role, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + (role === "user" ? "me" : "john");
+  const w = document.createElement("div");
+  w.className = "who";
+  w.textContent = role === "user" ? "انت" : "جون";
+  d.appendChild(w);
+  const t = document.createElement("div");
+  t.textContent = text;
+  d.appendChild(t);
+  msgsEl.appendChild(d);
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+  return d;
+}
+history.forEach(m => bubble(m.role, m.text));
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(history.slice(-40))); } catch(e) {}
+}
+
+async function ask(text) {
+  const contents = history.slice(-16).map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] }));
+  contents.push({ role: "user", parts: [{ text: text }] });
+  const body = {
+    system_instruction: { parts: [{ text: SYSTEM }] },
+    contents: contents,
+    generationConfig: { temperature: 0.8, maxOutputTokens: 500 }
+  };
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(KEY), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const data = await r.json();
+  if (!r.ok) {
+    const m = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + r.status);
+    throw new Error(m);
+  }
+  const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+  const out = (parts || []).map(p => p.text || "").join("").trim();
+  return out || "معلش، مردتش بحاجة. جرب تاني.";
+}
+
+async function send() {
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  history.push({ role: "user", text: text });
+  bubble("user", text);
+  save();
+  btn.disabled = true;
+  const thinking = bubble("model", "…");
+  try {
+    const reply = await ask(text);
+    thinking.remove();
+    history.push({ role: "model", text: reply });
+    bubble("model", reply);
+  } catch (err) {
+    thinking.remove();
+    bubble("model", "مشكلة في الاتصال: " + err.message);
+  } finally {
+    save();
+    btn.disabled = false;
+  }
+}
+const keybox = document.getElementById("keybox");
+const keyinp = document.getElementById("keyinp");
+function syncKeyUI() {
+  const ok = !!KEY;
+  keybox.style.display = ok ? "none" : "block";
+  btn.disabled = !ok;
+}
+document.getElementById("keysave").addEventListener("click", () => {
+  const v = keyinp.value.trim();
+  if (!v) return;
+  KEY = v;
+  try { localStorage.setItem("kaido_gemini_key", v); } catch(e) {}
+  keyinp.value = "";
+  syncKeyUI();
+});
+syncKeyUI();
+btn.addEventListener("click", send);
+inp.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+});
+</script>
+</body></html>
